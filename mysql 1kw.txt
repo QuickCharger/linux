@@ -1,0 +1,31 @@
+CREATE DATABASE test;
+use test;
+
+CREATE TABLE test(
+  id int not null auto_increment primary key,
+  varchar_1000 varchar(1000),
+  int_32 int,
+  double_64 double,
+  char_2 char(2)
+);
+
+DELIMITER $$
+CREATE PROCEDURE mock_data()
+BEGIN
+    DECLARE num INT DEFAULT 10000000;
+    DECLARE i INT DEFAULT 1;
+    WHILE i <= num DO
+        INSERT INTO test(id)
+        VALUES (
+            i
+        );
+        SET i = i + 1;
+    END WHILE;
+END;
+$$
+DELIMITER ;
+
+CALL mock_data();
+
+UPDATE test SET varchar_1000=MD5(id), int_32=id, double_64=id*1.0, char_2='a';
+
